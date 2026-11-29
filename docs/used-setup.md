@@ -8,7 +8,7 @@ The [Chimera laboratory](https://gitlab.mff.cuni.cz/mff/hpc/clusters) uses Slurm
 | `ampere-build.sh` | `ampere02` | NVIDIA A100 | `build-ampere` |
 | `adalovelace-build.sh` | `ampere01` | NVIDIA L40 | `build-adalovelace` |
 | `hopper-build.sh` | `hopper01` | NVIDIA H100 | `build-hopper` |
-| `bw-build.sh` | `bw01` | NVIDIA RTX PRO 6000 Blackwell Server Edition | `build-bw` |
+| `bw-build.sh` | `bw01` | NVIDIA RTX PRO 6000 Blackwell (Server Edition) | `build-bw` |
 
 Run these scripts from the repository root. They accept the same `NODE ARCH ACTION` arguments as [local-build.sh](../local-build.sh), with `native` as the default CUDA architecture. Builds and tests run through `srun`; benchmark scripts are submitted through `sbatch`.
 

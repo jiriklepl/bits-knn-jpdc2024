@@ -1,0 +1,41 @@
+{
+    "title": "Replication package for the paper Accelerating k-Nearest Neighbors Search with GPU-Based Top-k Selection",
+    "upload_type": "software",
+    "access_right": "open",
+    "license": "mit-license",
+    "language": "eng",
+    "creators": [
+        {
+            "name": "Hanák, Drahomír",
+            "affiliation": "Charles University"
+        },
+        {
+            "name": "Klepl, Jiří",
+            "affiliation": "Charles University",
+            "orcid": "0000-0002-2231-4073"
+        },
+        {
+            "name": "Kruliš, Martin",
+            "affiliation": "Charles University",
+            "orcid": "0000-0002-0985-8949"
+        }
+    ],
+    "keywords": [
+        "K-Nearest Neighbors",
+        "Top-k selection",
+        "GPU",
+        "CUDA",
+        "Parallel computing",
+        "Bitonic sort"
+    ],
+    "related_identifiers": [
+        {
+            "identifier": "10.1016/j.jpdc.2026.105384",
+            "relation": "isPublishedIn",
+            "resource_type": "publication-article",
+            "scheme": "doi"
+        }
+    ],
+    "journal_title": "Journal of Parallel and Distributed Computing",
+    "journal_pages": "105384"
+}

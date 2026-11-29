@@ -5,20 +5,20 @@ This document describes the proposed algorithms and the other evaluated algorith
 
 ## Proposed algorithms
 
-The benchmarking binary `knn` described in [knn.md](knn.md) can run the following proposed algorithms for top-k selection and k-NN search (fused top-k selection with L2 distance computation):
+The benchmarking binary `knn` described in [knn.md](knn.md) can run the following proposed algorithms for top-k selection and kNN search (fused top-k selection with L2 distance computation):
 
 - The proposed `bits` algorithm for top-k selection
   - In the benchmarking binary `knn`, the `bits` algorithm with prefetching enabled is run with the `-a bits-prefetch` argument
     - `-a bits` runs the algorithm without prefetching; for the tested problems, their performance is quite similar
     - `-a bits-sq` runs the split variant, labeled `bits (split)` in application plots
-  - Implemented in the  `bits_kernel` kernel in [include/bits/topk/singlepass/detail/bits_kernel.cuh](../include/bits/topk/singlepass/detail/bits_kernel.cuh), line 320
+  - Implemented in the  `bits_kernel` kernel in [include/bits/topk/singlepass/detail/bits_kernel.cuh](../include/bits/topk/singlepass/detail/bits_kernel.cuh), line 323
   - In the visualized benchmarks, we always enable prefetching, and we set block size and batch size (items per thread) parameters based on the [tuning experiments](../README.md#optional-tuning-the-algorithm-parameters).
 
 - The optimized partial Bitonic sort algorithm variants `baseline`, `warp-shuffle`, and `sort-in-registers` performing top-k selection
   - In the benchmarking binary `knn`, the algorithms are run with the `-a partial-bitonic`, `-a partial-bitonic-warp-static`, and `-a partial-bitonic-regs` arguments, respectively
   - All implemented in [src/topk/singlepass/partial_bitonic.cu](../src/topk/singlepass/partial_bitonic.cu)
 
-- The `bits-fused` algorithm for k-NN search (fused top-k selection with L2 distance computation)
+- The `bits-fused` algorithm for kNN search (fused top-k selection with L2 distance computation)
   - In the benchmarking binary `knn`, the proposed fused algorithm is run with the `-a fused-cache` argument
   - Implemented in the `fused_cache_kernel` struct in [include/bits/topk/singlepass/fused_cache_kernel_structs.cuh](../include/bits/topk/singlepass/fused_cache_kernel_structs.cuh), line 666
   - Entry point is the `launch_fused_cache` kernel in [include/bits/topk/singlepass/detail/fused_cache_kernel.cuh](../include/bits/topk/singlepass/detail/fused_cache_kernel.cuh), line 27
@@ -32,10 +32,10 @@ Here is a list of the evaluated algorithms used in the benchmarks other than the
 
 State-of-the-art algorithms for top-k selection evaluated in the paper:
 
-- `BlockSelect` from the FAISS library; proposed by Johnson et al. (2012)
-  - called in [include/bits/topk/singlepass/detail/warp_select.cuh](../include/bits/topk/singlepass/detail/warp_select.cuh)'
+- `BlockSelect` from the FAISS library (Douze et al., 2025); a variant of `WarpSelect` proposed by Johnson et al. (2019)
+  - called in [include/bits/topk/singlepass/detail/block_select.cuh](../include/bits/topk/singlepass/detail/block_select.cuh)
   - in the benchmarking binary `knn`, the algorithm is run with the `-a block-select-tunable` argument (we tune the block size and the thread queues parameters)
-- `AIR-topk` (radix select_k) from the RAFT library; proposed by Zhang et al. (2023)
+- `AIR Top-K` (radix select_k) from the RAFT library; proposed by Zhang et al. (2023)
   - called in [src/topk/multipass/air_topk.cu](../src/topk/multipass/air_topk.cu)
   - in the benchmarking binary `knn`, the algorithm is run with the `-a air-topk` argument
 - `GridSelect` proposed by Zhang et al. (2023)
@@ -70,7 +70,7 @@ Top-k selection algorithms that are not shown in the paper (superseded by the pr
 - `RadiK` proposed by Li et al. (2024)
   - called in [src/topk/multipass/radik_knn.cu](../src/topk/multipass/radik_knn.cu)
   - in the benchmarking binary `knn`, the algorithm is run with the `-a radik` argument
-- `WarpSelect` from the FAISS library, proposed by Johnson et al. (2012)
+- `WarpSelect` from the FAISS library, proposed by Johnson et al. (2019)
   - called in [include/bits/topk/singlepass/detail/warp_select.cuh](../include/bits/topk/singlepass/detail/warp_select.cuh)
   - in the benchmarking binary `knn`, the algorithm is run with the `-a warp-select-tunable` argument (we tune the block size and the thread queues parameters)
 - `warpsort` from the RAFT library, based on the `WarpSelect` algorithm

@@ -1,0 +1,66 @@
+# Citation metadata of this repository, consistent with its Zenodo record
+# (https://doi.org/10.5281/zenodo.14212691, which resolves to the latest version). `version` and
+# `date-released` describe one release and need an update with the next one.
+cff-version: 1.2.0
+message: >-
+  If you use the algorithms, the code or the data of this repository, please cite the article
+  given as the preferred citation. To refer to the artifact itself, cite this replication package.
+type: software
+title: >-
+  Replication package for the paper Accelerating k-Nearest Neighbors Search with GPU-Based Top-k
+  Selection
+abstract: >-
+  This is the replication package of the paper "Accelerating k-Nearest Neighbors Search with
+  GPU-Based Top-k Selection" published at JPDC.
+authors:
+  - family-names: Hanák
+    given-names: Drahomír
+    affiliation: Charles University
+  - family-names: Klepl
+    given-names: Jiří
+    affiliation: Charles University
+    orcid: "https://orcid.org/0000-0002-2231-4073"
+  - family-names: Kruliš
+    given-names: Martin
+    affiliation: Charles University
+    orcid: "https://orcid.org/0000-0002-0985-8949"
+version: jpdc-published
+date-released: 2026-11-29
+doi: 10.5281/zenodo.14212691
+repository-code: "https://github.com/jiriklepl/bits-knn-jpdc2024"
+repository-artifact: "https://doi.org/10.5281/zenodo.14212691"
+license: MIT
+keywords:
+  - K-Nearest Neighbors
+  - Top-k selection
+  - GPU
+  - CUDA
+  - Parallel computing
+  - Bitonic sort
+preferred-citation:
+  type: article
+  title: Accelerating k-Nearest Neighbors Search with GPU-Based Top-k Selection
+  authors:
+    - family-names: Hanák
+      given-names: Drahomír
+    - family-names: Klepl
+      given-names: Jiří
+      orcid: "https://orcid.org/0000-0002-2231-4073"
+      email: "klepl@d3s.mff.cuni.cz"
+    - family-names: Šmelko
+      given-names: Adam
+      orcid: "https://orcid.org/0000-0001-8334-2783"
+      email: "smelko@d3s.mff.cuni.cz"
+    - family-names: Kruliš
+      given-names: Martin
+      orcid: "https://orcid.org/0000-0002-0985-8949"
+      email: "krulis@d3s.mff.cuni.cz"
+  journal: Journal of Parallel and Distributed Computing
+  volume: 220
+  start: 105384
+  year: 2027
+  month: 2
+  issn: 0743-7315
+  doi: 10.1016/j.jpdc.2026.105384
+  publisher:
+    name: Elsevier
