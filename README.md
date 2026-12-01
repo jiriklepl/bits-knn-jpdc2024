@@ -9,6 +9,8 @@ The paper presents a study of state-of-the-art algorithms for top-k selection an
 
 To reproduce the results, follow the instructions in [Results reproduction](#results-reproduction). For a quick demonstration of the proposed algorithms and tests validating their correctness, follow the instructions in [Demonstration and testing](#demonstration-and-testing).
 
+To use the proposed algorithms in your own software, see the standalone [bits](https://github.com/ParaCoToUl/bits) library. It packages the `bits` and `bits-fused` kernels of this replication package without the benchmarking framework, depends only on the CUDA Toolkit, and needs no parameter tuning: it selects the kernel parameters at run time from the shape of the problem and the characteristics of the GPU.
+
 Section [Plotting the results](#plotting-the-results) describes how to visualize the results and maps the produced plots to the figures in the paper. It also discusses the reported speedup over the state-of-the-art algorithms and the relative throughput as a fraction of the theoretical throughput limit deduced from the memory bandwidth of the given GPU.
 
 The replication package contains the following artifacts:
